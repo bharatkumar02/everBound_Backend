@@ -1,8 +1,7 @@
 import express, { Request, Response } from 'express';
-import dotenv from 'dotenv';
+import 'dotenv/config';
 import cors from 'cors';
-
-dotenv.config();
+import connectDB from './config/db.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,6 +9,9 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// DB
+connectDB();
 
 // Basic Route with Types
 app.get('/', (req: Request, res: Response) => {
