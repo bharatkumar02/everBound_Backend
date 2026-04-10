@@ -12,6 +12,7 @@ const connectDB = async (): Promise<void> => {
   } catch (err) {
     const error = err as Error;
     console.error('Connection Failed', error.message);
+    process.exit(1);
   }
 };
 
